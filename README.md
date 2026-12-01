@@ -9,7 +9,7 @@
 &nbsp;&nbsp;&nbsp;
 <a href="https://docs.noctalia.dev/umbriel/"><img src="https://assets.noctalia.dev/?file=umbriel.svg" alt="Umbriel logo" height="72"></a>
 &nbsp;&nbsp;&nbsp;
-<a href="https://duxlabs.dev/"><img src="https://raw.githubusercontent.com/duxlabs-dev/dux-shell/master/assets/danklogo.svg" alt="Dux Shell logo" height="72"></a>
+<a href="https://duxlabs.dev/"><img src="https://raw.githubusercontent.com/duxlabs-dev/dux-shell/master/assets/duxlogo.svg" alt="Dux Shell logo" height="72"></a>
 
 # Bazzite + Umbriel + Dux Shell
 
