@@ -1,4 +1,33 @@
+<div align="center">
+
+<a href="https://bazzite.gg/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/Bazzite_Light.svg">
+    <img src="https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/Bazzite.svg" alt="Bazzite logo" height="72">
+  </picture>
+</a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://docs.noctalia.dev/umbriel/"><img src="https://assets.noctalia.dev/?file=umbriel.svg" alt="Umbriel logo" height="72"></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://duxlabs.dev/"><img src="https://raw.githubusercontent.com/duxlabs-dev/dux-shell/master/assets/danklogo.svg" alt="Dux Shell logo" height="72"></a>
+
 # Bazzite + Umbriel + Dux Shell
+
+<!-- Repo status -->
+[![Build](https://github.com/raybird-io/bazzite/actions/workflows/build.yml/badge.svg)](https://github.com/raybird-io/bazzite/actions/workflows/build.yml)
+[![Last commit](https://img.shields.io/github/last-commit/raybird-io/bazzite?style=flat-square)](https://github.com/raybird-io/bazzite/commits)
+[![License](https://img.shields.io/github/license/raybird-io/bazzite?style=flat-square)](LICENSE)
+[![Image](https://img.shields.io/badge/image-ghcr.io%2Fraybird--io%2Fbazzite-blue?style=flat-square&logo=github)](https://github.com/raybird-io/bazzite/pkgs/container/bazzite)
+[![Signed](https://img.shields.io/badge/signed-cosign-success?style=flat-square&logo=sigstore&logoColor=white)](cosign.pub)
+
+<!-- What it's built from -->
+[![Base](https://img.shields.io/badge/base-bazzite--gnome%3Astable-8a2be2?style=flat-square)](https://bazzite.gg/)
+[![Fedora Atomic](https://img.shields.io/badge/Fedora-Atomic-51A2DA?style=flat-square&logo=fedora&logoColor=white)](https://fedoraproject.org/atomic-desktops/)
+[![Compositor](https://img.shields.io/badge/compositor-Umbriel-444?style=flat-square)](https://docs.noctalia.dev/umbriel/)
+[![Shell](https://img.shields.io/badge/shell-Dux%20Shell-444?style=flat-square)](https://duxlabs.dev/)
+[![Updates](https://img.shields.io/badge/rebuilt-daily-informational?style=flat-square)](.github/workflows/build.yml)
+
+</div>
 
 My personal [Bazzite](https://bazzite.gg/) image. It keeps everything Bazzite gives me for gaming (kernel, drivers, Steam, updates, rollback) and adds my desktop on top:
 
@@ -6,6 +35,7 @@ My personal [Bazzite](https://bazzite.gg/) image. It keeps everything Bazzite gi
 - **[Dux Shell (DMS)](https://duxlabs.dev/)**: the bar, launcher, notifications, control centre and lock screen.
 - **Dux apps**: Files, Calendar, Search and GOP (system monitor).
 - **Dux Greeter**: the DMS-styled login screen.
+- **[LACT](https://github.com/ilya-zlobintsev/LACT)**: AMD GPU overclocking, undervolting and fan curves.
 - **My Umbriel config and two helper scripts**: automatic monitor setup, and resizing windows that move between monitors.
 
 GitHub builds the image from this repo every day and whenever I push. My PC downloads the new image in the background and switches to it on the next reboot.
@@ -35,8 +65,10 @@ Built from Universal Blue's [image template](https://github.com/ublue-os/image-t
 | --- | --- |
 | `dms`, `dux-greeter` | Dux Labs COPR `duxlabs/dms` |
 | `quickshell` (DMS needs it), `niri`, `dux-files`, `dux-search`, `dux-calendar`, `dux-gop`, `matugen` | Dux Labs COPR `duxlabs/dux-repo` |
-| `umbriel-nightly` (brings its screen-sharing portal and `xwayland-satellite`) | Terra, which comes with Bazzite |
+| `umbriel-nightly` (brings its screen-sharing portal and `xwayland-satellite`), `lact` | Terra, which comes with Bazzite |
 | `cliphist`, `wl-clipboard` | Fedora |
+
+**Rule of thumb:** each install block in `build.sh` switches on one repo, so a package goes in the block for the repo it comes from. Every line ends in `\` except the last.
 
 The two COPRs are only switched on during the build, then switched off again, so the finished image doesn't keep extra repos. Updates to DMS arrive with the daily image rebuild.
 
@@ -129,6 +161,7 @@ To change how side monitors are turned, edit `SIDE_ROTATION` at the top of `umbr
 | New image is broken | Reboot and pick the previous entry in the boot menu, or run `sudo bootc rollback` and reboot. |
 | Build fails on GitHub | Open the failed run in the **Actions** tab. The red step shows the error. Nothing changes on my PC until a build succeeds. |
 | DMS isn't running | `systemctl --user status dms` and `dms doctor` |
+| Build fails at "Install Cosign" | The image is built and pushed, only signing failed. Re-run the failed job. If it keeps failing, try `cosign-release: 'v3.1.3'` in `build.yml`. |
 | Monitors aren't set up | `systemctl --user status umbriel-monitors`. The generated file is `~/.local/state/umbriel/monitors.toml`. |
 | Windows don't resize when moved | `systemctl --user status umbriel-resize-on-move` |
 | Umbriel config error | `umbriel config validate` shows the file, line and problem. |
@@ -141,4 +174,5 @@ To change how side monitors are turned, edit `SIDE_ROTATION` at the top of `umbr
 - **Umbriel only has nightly builds.** If a nightly changes one of its commands, a helper script may stop working until I update it.
 - **DMS supports Umbriel at a basic level.** The DMS developers are holding off on deeper Umbriel support until Umbriel matures ([dux-shell#4023](https://github.com/duxlabs-dev/dux-shell/issues/4023)).
 - **Package names changed in the Dank → Dux rename.** This repo uses the new names (`dux-greeter`, `dux-search`, `dux-calendar`, `dux-gop`). The commands didn't change (`dms`, `dms-greeter`, `dsearch`, `dcal`, `dgop`).
+- **Why GNOME is still here:** every Bazzite image ships with KDE or GNOME. GNOME sits unused, and only runs if I log into it.
 - **`mkdir -p /nix` in `build.sh`** is left over from using Nix. Remove it once I'm sure I no longer need it.
