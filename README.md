@@ -1,11 +1,6 @@
 <div align="center">
 
-<a href="https://bazzite.gg/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/Bazzite_Light.svg">
-    <img src="https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/Bazzite.svg" alt="Bazzite logo" height="72">
-  </picture>
-</a>
+<a href="https://bazzite.gg/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/Bazzite_Light.svg"><img src="https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/Bazzite.svg" alt="Bazzite logo" height="72"></picture></a>
 &nbsp;&nbsp;&nbsp;
 <a href="https://docs.noctalia.dev/umbriel/"><img src="https://assets.noctalia.dev/?file=umbriel.svg" alt="Umbriel logo" height="72"></a>
 &nbsp;&nbsp;&nbsp;
