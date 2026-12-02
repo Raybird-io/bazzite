@@ -41,7 +41,6 @@ dnf5 -y --enablerepo=terra install \
 umbriel-nightly \
 lact
 
-
 ### Start DMS and my two helper scripts with every Umbriel session (not in GNOME)
 systemctl --global enable umbriel-monitors.service umbriel-resize-on-move.service
 systemctl --global add-wants umbriel-session.target dms.service
