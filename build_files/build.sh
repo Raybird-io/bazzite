@@ -41,6 +41,9 @@ dnf5 -y --enablerepo=terra install \
 umbriel-nightly \
 lact
 
+### Keyring for app passwords (Flatpak apps use it via the Secret portal)
+dnf5 -y install gnome-keyring
+
 ### Start DMS and my two helper scripts with every Umbriel session (not in GNOME)
 systemctl --global enable umbriel-monitors.service umbriel-resize-on-move.service
 systemctl --global add-wants umbriel-session.target dms.service
