@@ -41,6 +41,16 @@ dnf5 -y --enablerepo=terra install \
 umbriel-nightly \
 lact
 
+### Penguin Mail (GTK 4 mail client), from its own signed dnf repo
+# Native RPM rather than Flatpak: only the native package can launch Claude Code
+# and MCP servers installed on the host (the Flatpak sandbox blocks that).
+# The repo is removed afterwards; updates arrive with the daily image rebuild.
+curl -fsSL https://c9dev.github.io/penguin-mail/rpm/penguin-mail.repo \
+    -o /etc/yum.repos.d/penguin-mail.repo
+dnf5 -y install \
+penguin-mail
+rm -f /etc/yum.repos.d/penguin-mail.repo
+
 ### Enable the services that are needed for Umbriel + DMS to work properly
 systemctl --global enable umbriel-monitors.service umbriel-resize-on-move.service # Enables my two helper scripts for monitor hotplugging and window resizing
 systemctl --global add-wants umbriel-session.target dms.service # Enables DMS itself

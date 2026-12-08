@@ -62,6 +62,7 @@ Built from Universal Blue's [image template](https://github.com/ublue-os/image-t
 | `quickshell` (DMS needs it), `niri`, `dux-files`, `dux-search`, `dux-calendar`, `dux-gop`, `matugen` | Dux Labs COPR `duxlabs/dux-repo` |
 | `umbriel-nightly` (brings its screen-sharing portal and `xwayland-satellite`), `lact` | Terra, which comes with Bazzite |
 | `cliphist`, `wl-clipboard` | Fedora |
+| `penguin-mail` | Penguin Mail's own dnf repo (added only during the build) |
 
 **Rule of thumb:** each install block in `build.sh` switches on one repo, so a package goes in the block for the repo it comes from. Every line ends in `\` except the last.
 
